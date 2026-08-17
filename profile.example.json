@@ -1,0 +1,33 @@
+{
+  "name": "Alex Morgan",
+  "age": 34,
+  "birth_year": 1992,
+  "gender": "",
+  "marital_status": "Single",
+  "city": "Austin",
+  "state": "Texas",
+  "zip_code": "",
+  "country": "United States",
+  "occupation": "Teacher",
+  "employment_status": "Employed full time",
+  "industry": "Education",
+  "years_employed": 8,
+  "household_size": 3,
+  "dependent_children_under_18": 0,
+  "housing_status": "Renter",
+  "phone_brand": "",
+  "phone_os": "",
+  "computer_os": "",
+  "internet_provider": "",
+  "owns_vehicle": true,
+  "vehicle_make": "",
+  "vehicle_model": "",
+  "vehicle_year": null,
+  "gaming_platforms": [],
+  "streaming_services": [],
+  "interests": ["Reading", "Hiking", "Cooking"],
+  "facts": {
+    "Do you own a pet?": "Yes",
+    "Preferred contact method": "Email"
+  }
+}

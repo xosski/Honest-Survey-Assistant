@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Survey Assistant Profile</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="options">
+    <main>
+      <h1>Profile and settings</h1>
+      <p>Only enter truthful information you want the assistant to use.</p>
+      <form id="profile-form">
+        <div class="grid">
+          <label>Full name<input name="name" autocomplete="name"></label>
+          <label>Age<input name="age" type="number" min="0" max="130"></label>
+          <label>City<input name="city" autocomplete="address-level2"></label>
+          <label>State or province<input name="state" autocomplete="address-level1"></label>
+          <label>Occupation<input name="occupation"></label>
+          <label>Industry<input name="industry"></label>
+          <label>Household size<input name="household_size" type="number" min="1"></label>
+          <label>Children under 18 for whom you are a parent or guardian<input name="dependent_children_under_18" type="number" min="0"></label>
+        </div>
+        <label>Interests (one per line)<textarea name="interests" rows="5"></textarea></label>
+        <label>
+          Truthful profile/personality prompt
+          <textarea name="narrative" rows="6" placeholder="I am an entrepreneur. I am single and live alone. I describe my lifestyle as high-paced."></textarea>
+        </label>
+        <p class="setting-note">
+          Write explicit facts about yourself, not a fictional role. Perseus may categorize stated
+          facts but will not promote unsupported extrapolations into memory.
+        </p>
+        <label>Custom facts (JSON question-to-answer object)<textarea name="facts" rows="10"></textarea></label>
+        <section class="settings-section">
+          <h2>Social profile import</h2>
+          <p>
+            A Facebook URL alone does not grant profile-data access. Store it as a source
+            reference, then import your own Facebook/social-data export locally. Only explicit
+            name, age, location, occupation, industry, and interest fields are extracted.
+          </p>
+          <label>Facebook or social profile URL<input name="socialProfileUrl" type="url" placeholder="https://www.facebook.com/..."></label>
+          <label>Profile export (JSON, HTML, or labeled text)<input name="socialProfileFile" type="file" accept=".json,.html,.htm,.txt,application/json,text/html,text/plain"></label>
+          <div class="actions">
+            <button class="secondary" id="preview-social" type="button">Preview imported information</button>
+            <button class="primary" id="apply-social" type="button" disabled>Apply reviewed information</button>
+          </div>
+          <label>Import preview<textarea name="socialImportPreview" rows="9" readonly></textarea></label>
+        </section>
+        <div class="grid">
+          <label>Minimum autonomous confidence<input name="minConfidence" type="number" min="0.75" max="1" step="0.01"></label>
+          <label>Maximum pages<input name="maxPages" type="number" min="1" max="100"></label>
+        </div>
+        <label class="checkbox-setting">
+          <input name="allowTermsAcceptance" type="checkbox">
+          <span>Allow the assistant to agree to survey terms and participation consent</span>
+        </label>
+        <p class="setting-note">
+          When enabled, the assistant may select clearly affirmative terms, privacy-policy,
+          or survey-participation acknowledgements. It will not opt you into marketing,
+          newsletters, recontact, or data-sharing choices. Review the applicable terms before use.
+        </p>
+        <section class="settings-section">
+          <h2>Local Perseus LLM</h2>
+          <p>
+            Optionally ask your local Perseus model to categorize explicit profile facts or draft
+            factual text when the deterministic matcher cannot. Text drafts require review and may
+            only restate profile information; Perseus may not invent personal facts or opinions.
+          </p>
+          <label class="checkbox-setting">
+            <input name="enablePerseus" type="checkbox">
+            <span>Enable the local Perseus fallback</span>
+          </label>
+          <label class="checkbox-setting">
+            <input name="allowProfileExtrapolation" type="checkbox">
+            <span>Allow bounded household-role extrapolation from the profile prompt</span>
+          </label>
+          <p class="setting-note">
+            Treats the prompt as complete for ordinary household roles. For example, living alone
+            can imply doing all or most household grocery acquisition, including app orders. It
+            does not infer income, children, health, eligibility, or unstated opinions.
+          </p>
+          <div class="grid">
+            <label>Local bridge endpoint<input name="perseusEndpoint" type="url"></label>
+            <label>Ollama model<input name="perseusModel"></label>
+          </div>
+          <p class="setting-note">
+            Start <code>perseus-survey-bridge.py</code> from the Survey Assistant folder first.
+            Only loopback HTTP endpoints are accepted; profile data is not sent remotely.
+          </p>
+        </section>
+        <div class="actions">
+          <button class="primary" type="submit">Save locally</button>
+          <button class="danger" id="clear-memory" type="button">Clear learned memory</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <script src="social-import.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
